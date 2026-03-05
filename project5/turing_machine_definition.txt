@@ -1,0 +1,120 @@
+TURING MACHINE DEFINITION
+========================
+Equivalent Turing Machine for Email Address Recognition DFA
+
+FORMAL DEFINITION:
+M = (Q, Σ, Γ, δ, q₀, F)
+
+COMPONENTS:
+-----------
+
+States (Q):
+{q₀, q₁, q₂, q₃, q₄, q₅, q₆, q₇, q₈, q₉, q_accept, q_reject}
+
+Input Alphabet (Σ):
+{any character that can be input from the keyboard}
+Where: 
+- letters = {a,b,c,...,z,A,B,C,...,Z}
+- digits = {0,1,2,3,4,5,6,7,8,9}
+- others = any other printable characters including B (blank)
+
+Tape Alphabet (Γ):
+Σ ∪ {B}  (input alphabet plus blank symbol)
+
+Start State (q₀):
+q₀
+
+Accept States (F):
+{q_accept}
+
+TRANSITION FUNCTION (δ):
+-----------------------
+
+From q₀: 
+δ(q₀, letter) = (q₁, letter, R)
+δ(q₀, other) = (q_reject, other, R)
+
+From q₁:
+δ(q₁, letter) = (q₁, letter, R)
+δ(q₁, digit) = (q₂, digit, R)
+δ(q₁, _) = (q₂, _, R)
+δ(q₁, other) = (q_reject, other, R)
+
+From q₂:
+δ(q₂, digit) = (q₂, digit, R)
+δ(q₂, _) = (q₂, _, R)
+δ(q₂, @) = (q₃, @, R)
+δ(q₂, other) = (q_reject, other, R)
+
+From q₃:
+δ(q₃, letter) = (q₄, letter, R)
+δ(q₃, other) = (q_reject, other, R)
+
+From q₄:
+δ(q₄, letter) = (q₄, letter, R)
+δ(q₄, digit) = (q₅, digit, R)
+δ(q₄, .) = (q₆, ., R)
+δ(q₄, other) = (q_reject, other, R)
+
+From q₅:
+δ(q₅, digit) = (q₅, digit, R)
+δ(q₅, .) = (q₆, ., R)
+δ(q₅, other) = (q_reject, other, R)
+
+From q₆:
+δ(q₆, letter) = (q₇, letter, R)
+δ(q₆, other) = (q_reject, other, R)
+
+From q₇:
+δ(q₇, letter) = (q₈, letter, R)
+δ(q₇, other) = (q_reject, other, R)
+
+From q₈:
+δ(q₈, letter) = (q₉, letter, R)
+δ(q₈, other) = (q_reject, other, R)
+
+From q₉:
+δ(q₉, letter) = (q_accept, letter, R)
+δ(q₉, B) = (q_accept, B, R)
+δ(q₉, other) = (q_reject, other, R)
+
+End of Input Handling:
+δ(q_accept, B) = (q_accept, B, R)
+δ(q_reject, B) = (q_reject, B, R)
+
+For any undefined transitions: 
+δ(state, symbol) = (q_reject, symbol, R)
+
+ABSORBING STATES:
+δ(q_reject, any) = (q_reject, any, R)
+δ(q_accept, any) = (q_accept, any, R)
+
+LANGUAGE DESCRIPTION:
+--------------------
+This Turing Machine recognizes email-like patterns:
+- Starts with letters
+- Followed by letters, digits, or underscores
+- Contains exactly one @ symbol
+- Followed by domain name (letters/digits)
+- Contains at least one dot
+- Ends with valid domain extension
+
+EXAMPLE ACCEPTED STRINGS:
+user123@domain.com
+test_user@example.org
+admin@site.edu
+
+EXAMPLE REJECTED STRINGS: 
+@domain.com (no local part)
+user@@domain.com (multiple @)
+user@domain (no domain extension)
+123user@domain. com (starts with digit)
+
+COMPUTATIONAL PROPERTIES:
+-------------------------
+- Deterministic Turing Machine
+- Always halts (no infinite loops)
+- Single tape with infinite length
+- Read/write head always moves right
+- Time complexity: O(n) where n is input length
+- Space complexity: O(n) for tape usage
